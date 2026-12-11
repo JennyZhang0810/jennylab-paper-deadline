@@ -1,6 +1,6 @@
 ---
 name: jennylab-paper-deadline
-description: Guide a researcher through a realistic, deadline-driven academic paper writing workflow, especially when experiments are mostly complete but the manuscript is unfinished. Use for paper DDL planning, paper outlining, drafting Method and Experiments, organizing Related Work, structuring Introduction, writing Abstract and Conclusion, and pre-submission checks. Do not use to invent research results, fabricate citations, or replace scientific judgment.
+description: Guide a researcher through a realistic, deadline-driven academic paper writing workflow, especially when experiments are mostly complete but the manuscript is unfinished. Use for paper DDL planning, paper outlining, drafting Method and Experiments, organizing Related Work, structuring Introduction, writing Abstract and Conclusion, and pre-submission checks. V1.1 adds evidence tracking (Evidence Manager), cross-section consistency checks, citation existence verification, experiment result analysis, and figure/venue compliance checks. Do not use to invent research results, fabricate citations, or replace scientific judgment.
 ---
 
 # JennyLab Paper Deadline
@@ -16,6 +16,7 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 - 用户有方法、实验、图表、代码或研究笔记，需要组织成论文。
 - 用户需要按剩余时间拆分任务，并逐步推进写作。
 - 用户需要检查论文结构、论证链条、实验描述和投稿前格式。
+- 用户需要追溯论文中每个结论、数字和引用的证据来源，或检查各章节论证是否闭环。
 
 ### 不适合
 - 核心实验尚未开展，用户希望靠写作工具“补出”研究结果。
@@ -58,6 +59,10 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 | Experiments |  |  |  |  |
 | Conclusion |  |  |  |  |
 | References / Format |  |  |  |  |
+
+同时建立两张追踪表（模板见 `templates/evidence_table.md`）：
+1. **证据追踪表**：登记材料与草稿中已经出现的每个核心结论、量化数字和对比表述；
+2. **图表清单**：登记每张图 / 表的编号、caption 要点、所在章节和正文引用位置。
 
 完成盘点后，给出：
 1. 当前状态判断；
@@ -115,6 +120,7 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 3. Implementation Details：框架、GPU 型号、batch size、学习率、epoch 数等真实配置。
 4. Main Results：先放主结果表。行列定义清晰，评价指标和数值必须与实验记录一致。
 5. Ablation Studies：优先验证核心模块是否有贡献。消融数量由研究设计决定，不为凑数而添加。
+6. 结果解读：对每个主结果回答三问——这个数字说明什么、对比基准是什么、差距是否在合理波动内；异常结果（反直觉指标、消融不涨点）如实写进初稿的分析或局限，不隐藏、不美化。
 
 **当天产物：** Method 初稿、Experiments 初稿、模型架构图、真实结果表。
 
@@ -136,6 +142,7 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
    - 介绍 1–2 篇代表性工作；
    - 总结这类方法的共同局限。
 4. 最后一段归纳现有工作的不足，并自然引出本文的研究切入点。
+5. 引用真实性核验：对每篇候选引用逐条确认其真实存在（作者、年份、venue、标题、DOI 或官方页面），依据用户文献库导出或可检索的官方来源；未通过核验的标 `[待核引用]`，不先写入正文，也绝不凭记忆“补全”。
 
 可参考的英文表达结构（必须根据真实文献和实际局限改写）：
 - “Recently, there has been growing interest in …”
@@ -190,6 +197,11 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 - 页数、模板、匿名要求和补充材料要求符合目标 venue；
 - PDF 能正常打开，图表清晰，字体和公式没有异常。
 
+#### 证据与一致性核查
+- 证据追踪表所有行均为“已核验”，或已按第 7 节规则降级 / 删除；
+- 按第 8 节跑一遍跨章节一致性检查，无孤儿论点、孤儿实验；
+- Abstract 与 Conclusion 中每个数字与主结果表逐项一致。
+
 #### 暴力自查：通读全文，问自己三个问题
 1. 审稿人读完 Introduction，能否准确说出论文要解决什么问题？
 2. Experiments 中有没有为了“凑数”而放进去的表格或实验？
@@ -233,7 +245,39 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 
 如果用户直接要求完整初稿，可以在材料足够时生成，但必须显式标记不确定或缺失内容。
 
-## 7. 质量控制与禁止事项
+## 7. 证据追踪：Evidence Manager
+
+论文中每个量化、对比或因果表述，在投稿前都必须登记进证据追踪表。表结构见 `templates/evidence_table.md`：
+
+| Claim ID | 论文中的论点 | 所在章节 | 证据来源 | 核验状态 |
+|---|---|---|---|---|
+
+证据来源必须指向可回查的对象：实验日志文件与命令、结果表编号、消融输出，或具体文献。
+
+对每条 claim 至少回答：
+1. 这个数字 / 结论来自哪组实验或哪篇文献？
+2. 是绝对提升还是相对提升，口径是什么？
+3. 使用的是什么数据集和评价指标？
+4. 对应论文中哪张结果表或图？
+5. 是否与原始实验记录逐条一致？
+
+核验状态只有三种：`已核验`、`待核验`、`不一致`。出现 `不一致` 或找不到证据时：要么修改论文表述，要么把该论点降级为局限讨论，绝不悄悄改数字去迁就正文。新增论点或数字变动时，同一轮内同步更新追踪表。
+
+## 8. 跨章节一致性：Cross-section Consistency
+
+论文是一条论证链，不是六个章节的拼接。投稿前和每次大改后，建立以下映射并逐行检查：
+
+| Introduction 的挑战 / gap | Method 对应模块 | Experiments 对应验证 | Conclusion 对应发现 |
+|---|---|---|---|
+
+同时检查三组对应关系：
+1. 贡献列表每一项都在 Method 或 Experiments 中有对应证据；
+2. 每个实验或消融都能回答“它支撑哪条论点”；回答不出的实验是删除或合并的候选；
+3. Abstract 的全部数字与范围表述和主结果表、正文一致，没有无证据的 “first”“significantly” 一类过强表述。
+
+映射中任何一列空缺都是孤儿点：要么补对应内容，要么删除 / 降级上游表述。该检查与 Day 7 的证据核查一起执行，输出问题清单交作者决定，不直接改正文。
+
+## 9. 质量控制与禁止事项
 
 绝不：
 - 编造数据集、样本数量、实验指标、提升幅度、模型配置或实验结果；
@@ -251,7 +295,7 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 - 给出用户可以提供的最小材料；
 - 暂不生成依赖该事实的确定性表述。
 
-## 8. 默认输出格式
+## 10. 默认输出格式
 
 根据用户当前任务选择最小必要输出，不要每轮都重复整套方法。
 
@@ -272,11 +316,23 @@ description: Guide a researcher through a realistic, deadline-driven academic pa
 - 仍待确认：
 - 下一步：
 
-## 9. 参考资料
+### 证据追踪表
+| Claim ID | 论文中的论点 | 所在章节 | 证据来源 | 核验状态 |
+|---|---|---|---|---|
+
+### 一致性检查报告
+- 孤儿论点（无证据支撑）：
+- 孤儿实验（无对应论点）：
+- 跨章节映射缺口：
+- 处理建议：
+
+## 11. 参考资料
 
 需要详细执行时，读取：
 - `references/seven_day_workflow.md`：七天写作流程与每阶段避坑；
+- `references/evidence_and_consistency.md`：证据追踪、跨章节一致性、引用核验、图表与 venue 检查的详细流程；
 - `templates/paper_intake.md`：论文材料盘点模板；
+- `templates/evidence_table.md`：证据追踪表与图表清单模板；
 - `templates/pre_submission_checklist.md`：投稿前检查清单。
 
 始终将用户的目标会议 / 期刊官方模板和投稿要求作为格式判断的最高依据。

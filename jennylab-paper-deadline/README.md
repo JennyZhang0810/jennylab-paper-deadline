@@ -6,8 +6,18 @@
 
 - `SKILL.md`：可安装的 Skill 主指令。
 - `references/seven_day_workflow.md`：七天写作方法与各阶段避坑。
+- `references/evidence_and_consistency.md`：证据追踪、跨章节一致性、引用核验、图表与 venue 检查流程（V1.1 新增）。
 - `templates/paper_intake.md`：论文材料盘点表。
+- `templates/evidence_table.md`：证据追踪表、图表清单与跨章节映射表（V1.1 新增）。
 - `templates/pre_submission_checklist.md`：投稿前检查清单。
+
+## V1.1 更新了什么
+
+- **Evidence Manager**：论文中每个量化 / 对比 / 因果表述登记进证据追踪表，核验五问 + 三态状态流转，`不一致` 只能改表述或降级为局限。
+- **Cross-section Consistency**：Introduction gap ↔ Method 模块 ↔ Experiments 验证 ↔ Conclusion 发现的映射检查，揪出孤儿论点和孤儿实验。
+- **引用真实性核验**：候选引用逐条确认作者 / 年份 / venue / DOI，未核过的标 `[待核引用]` 不进正文。
+- **实验结果分析**：主结果三问解读、异常结果如实入稿、统计表述纪律。
+- **图表与 venue 检查**：图表清单、caption 自足性、引用位置、模板 / 页数 / 匿名 / 引用格式核对。
 
 ## 安装到 ChatGPT
 
