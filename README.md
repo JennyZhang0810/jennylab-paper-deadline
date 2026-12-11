@@ -1,33 +1,52 @@
-# JennyLab Paper Deadline Skill
+﻿# JennyLab Paper Deadline
 
-一个面向论文 DDL 冲刺阶段的写作推进 Skill。适用前提是：实验基本完成、核心结果已有，但论文还没有写完。
+A practical AI-assisted academic paper writing workflow for researchers facing a submission deadline.
 
-## 包含内容
+一个面向学术论文 DDL 冲刺阶段的 AI 写作辅助工具，适用于实验基本完成、核心结果已有，但论文尚未完成的研究者。
 
-- `SKILL.md`：可安装的 Skill 主指令。
-- `references/seven_day_workflow.md`：七天写作方法与各阶段避坑。
-- `templates/paper_intake.md`：论文材料盘点表。
-- `templates/pre_submission_checklist.md`：投稿前检查清单。
+## What's Included
 
-## 安装到 ChatGPT
+### 1. ChatGPT Skill
 
-1. 解压此 ZIP，确认里面有 `jennylab-paper-deadline/SKILL.md`。
-2. 在 ChatGPT 的 Skills 页面选择 **Add → Upload from your computer**。
-3. 上传本 ZIP（或按界面要求上传打包后的 Skill 文件）。
-4. 等待安全扫描完成，再安装 / 启用。
-5. 新开对话后可以通过 `@jennylab-paper-deadline` 显式调用；也可以直接描述论文 DDL 写作任务。
+目录：`jennylab-paper-deadline/`
 
-不同账户、工作区和客户端的 Skills 入口可能略有差异；如果暂时看不到 Skills 功能，可先使用单独提供的 Markdown 工作流文件。
+- `SKILL.md`: 核心指令与工作逻辑
+- `references/`: 七天论文写作参考流程
+- `templates/`: 论文材料盘点和投稿检查模板
 
-## 推荐首次使用方式
+### 2. Standalone Markdown Workflow
 
-上传论文草稿、实验记录、结果图表和参考文献后，告诉 Skill：
-- 目标会议 / 期刊和截止时间；
-- 当前完成了哪些部分；
-- 最希望优先解决的问题。
+`JennyLab_论文DDL写作Prompt与工作流.md`
 
-信息不完整也可以先启动，Skill 会标出缺口，不会编造数据或引用。
+可直接复制到支持长上下文的大模型中使用，无需安装 Skill。
 
-## 重要边界
+### 3. ChatGPT Skill Installation Package
 
-本工具不保证七天内完成投稿。七天流程是经验性计划，需要按剩余时间和研究复杂度调整。研究者必须核验所有技术细节、实验数字、引用、署名、伦理与最终提交内容。
+目录：`downloads/`
+
+提供可直接下载的 ChatGPT Skill 安装包。
+
+## Core Workflow
+
+| Stage | Task |
+|---|---|
+| Day 1 | Build Paper Skeleton |
+| Day 2-3 | Method & Experiments |
+| Day 4 | Related Work |
+| Day 5 | Introduction |
+| Day 6 | Abstract & Conclusion |
+| Day 7 | Final Check & Polishing |
+
+## Academic Integrity
+
+- No fabricated experimental results.
+- No fabricated citations or references.
+- No invented research contributions.
+- Missing information must be explicitly identified.
+- Authors remain responsible for scientific accuracy and final submission.
+
+Seven days is an experience-based workflow, not a guarantee of paper completion.
+
+## Author
+
+**JennyLab**
