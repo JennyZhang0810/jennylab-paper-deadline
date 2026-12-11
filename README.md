@@ -19,7 +19,7 @@ A practical AI-assisted academic paper writing workflow for researchers facing a
 
 ## Quick start
 
-1. 从 [Releases](../../releases) 下载 Skill 安装包 ZIP（或直接用仓库内 `downloads/` 目录）。
+1. 下载 Skill 安装包 ZIP：仓库内 `downloads/` 目录，或从 tag `v1.1.0` 获取源码。
 2. 在 ChatGPT 的 Skills 页面选择 **Add → Upload from your computer**，上传 ZIP，等待安全扫描后启用。
 3. 新开对话，上传论文草稿、实验记录、结果图表和参考文献，告诉它目标会议 / 期刊与截止时间。
 4. 不想安装？打开 `JennyLab_论文DDL写作Prompt与工作流.md`，复制全文到任意大模型即可。
